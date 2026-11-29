@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบ TPAT3 ข่าวสารและความรู้ 29 พ.ย. 2026</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#1d2433;--muted:#5a6578;--line:#cfd6e3;--ok:#1e8e4e;--okbg:#e3f6ea;--bad:#c62828;--badbg:#fde8e8;--pri:#2457c5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Tahoma",system-ui,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:8px 0 4px}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;font-weight:600}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.q h2{font-size:1.05rem;margin:0 0 10px;line-height:1.55}
+.tag{display:inline-block;font-size:.78rem;color:var(--pri);background:#e6edfb;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:#fff;color:var(--text);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri);background:#f3f7ff}
+.opt b{flex:0 0 1.6em}
+.opt:disabled{cursor:default;color:var(--text);opacity:1}
+.opt.correct{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.exp{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f1f3f8;border-left:4px solid var(--pri);font-size:.96rem}
+.exp .res{font-weight:700;margin-bottom:4px}
+.exp .res.ok{color:var(--ok)}.exp .res.no{color:var(--bad)}
+#sum{display:none;background:var(--card);border:2px solid var(--pri);border-radius:12px;padding:18px;text-align:center;margin:18px 0}
+#sum .big{font-size:2rem;font-weight:700;color:var(--pri)}
+button.restart{font:inherit;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 22px;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>แบบทดสอบ TPAT3 ข่าวสารและความรู้</h1>
+  <div class="sub">ประจำวันที่ 29 พ.ย. 2026 · 10 ข้อ · เลือกคำตอบแล้วล็อกทันที พร้อมเฉลย</div>
+  <div class="bar"><span id="count">ตอบแล้ว 0 / 10</span><div class="prog"><i id="pb"></i></div></div>
+  <div id="list"></div>
+  <div id="sum"></div>
+</div>
+<script>
+const QUESTIONS = [
+{
+"tag": "ข่าว: Innovax × ไทย",
+"q": "การถ่ายทอดเทคโนโลยี VLP จากจีนทำให้เกิดผลใดเป็นหลัก?",
+"o": [
+"ลดต้นทุนการผลิตโดยใช้วัสดุจากท้องถิ่น",
+"เพิ่มจำนวนงานในอุตสาหกรรมยานยนต์",
+"เพิ่มความมั่นคงด้านวัคซีนและลดการนำเข้า",
+"กระตุ้นการส่งออกอุปกรณ์อิเล็กทรอนิกส์",
+"ลดการใช้สารเคมีในกระบวนการผลิต"
+],
+"a": 2,
+"e": "ถูกต้องเพราะ VLP ช่วยให้ผลิตวัคซีนในประเทศได้เอง ลดการพึ่งพานำเข้า; ส่วนอื่นเป็นผลกระทบที่ไม่เกี่ยวหรือผิด"
+},
+{
+"tag": "ข่าว: Sustainable Biocomposites",
+"q": "การเสริม PBS ด้วยเชลล์หอยและถ่านไผ่ให้คุณสมบัติใดโดยไม่ใช้สารเคมีสังเคราะห์?",
+"o": [
+"ทำให้วัสดุเป็นตัวนำไฟฟ้า",
+"เพิ่มความแข็งแรงเชิงกลและความต้านทานการสึกหรอ",
+"เพิ่มความโปร่งใสของวัสดุ",
+"ทำให้วัสดุย่อยสลายเร็วเกินไป",
+"ลดค่าใช้จ่ายการผลิตอย่างมาก"
+],
+"a": 1,
+"e": "เชลล์หอยและถ่านไผ่ทำหน้าที่ฟิลเลอร์ธรรมชาติเพิ่มแรงดึงและโมดูลัสโดยไม่ต้องสารเคมี; อื่นเป็นผลที่ไม่สอดคล้อง"
+},
+{
+"tag": "ข่าว: data‑centres",
+"q": "ศูนย์ข้อมูลขนาดใหญ่ที่ลงทุน 90.9 พันล้านบาทมีเป้าหมายหลักอะไร?",
+"o": [
+"เพิ่มจำนวนพนักงานโรงงานผลิตอุปกรณ์อิเล็กทรอนิกส์",
+"ส่งเสริมการผลิตพลังงานแสงอาทิตย์บนหลังคา",
+"ขยายการผลิตวัคซีน VLP ในประเทศ",
+"รองรับการประมวลผล AI และบริการคลาวด์ที่เพิ่มขึ้น",
+"พัฒนาการบินอวกาศของไทย"
+],
+"a": 3,
+"e": "ศูนย์ข้อมูลมุ่งเน้นการจัดเก็บและประมวลผลข้อมูลสำหรับ AI/คลาวด์; ส่วนอื่นไม่ใช่วัตถุประสงค์"
+},
+{
+"tag": "ความรู้พื้นฐาน: CRISPR‑Cas9",
+"q": "CRISPR‑Cas9 ทำงานอย่างไรในการตัดต่อยีนสัตว์น้ำ?",
+"o": [
+"เพิ่มอัตราการสืบพันธุ์โดยกระตุ้นฮอร์โมน",
+"ใส่ยีนจากพืชเข้าสู่เซลล์ปลาโดยตรง",
+"ใช้ RNA‑guided nuclease ทำลาย DNA เป้าหมายแล้วให้เซลล์ซ่อมแซม",
+"เปลี่ยน DNA ทั้งหมดเป็น RNA เพื่อเพิ่มการผลิตโปรตีน",
+"ทำลายเซลล์ทั้งหมดเพื่อป้องกันโรค"
+],
+"a": 2,
+"e": "ระบบ RNA‑guided nuclease ตัด DNA ที่กำหนดและเซลล์ซ่อมแซมตามเทมเพลต; อื่นเป็นการอธิบายที่ไม่ถูกต้อง"
+},
+{
+"tag": "ข่าว: พลังงานแสงอาทิตย์บนหลังคา",
+"q": "โครงการ rooftop solar 50 พันล้านบาทส่งเสริมบทบาทของใครเป็นหลัก?",
+"o": [
+"ผู้บริโภคที่ผลิตไฟฟ้าด้วยตัวเอง (prosumer)",
+"ผู้ผลิตรถยนต์ไฟฟ้าในประเทศ",
+"บริษัทนำเข้าโซล่าเซลล์จากต่างประเทศ",
+"หน่วยงานรัฐที่ดูแลไฟฟ้าแบบศูนย์กลาง",
+"นักวิจัยพัฒนาแบตเตอรี่ใหม่"
+],
+"a": 0,
+"e": "หลักการให้ผู้ใช้บ้านติดตั้งแผง PV เพื่อผลิตไฟฟ้าเอง; อื่นไม่ใช่บทบาทหลัก"
+},
+{
+"tag": "ข่าว: THEOS‑2A",
+"q": "แม้จรวด THEOS‑2A ล้มเหลว สิ่งที่ทีมไทยได้รับคืออะไร?",
+"o": [
+"การเพิ่มจำนวนดาวเทียมในวงโคจรทันที",
+"การรับเงินสนับสนุนจากองค์กรสหภาพยุโรป",
+"การลดต้นทุนการผลิตอุปกรณ์อิเล็กทรอนิกส์",
+"บทเรียนสำคัญในการพัฒนานวัตกรรมอวกาศต่อไป",
+"การขยายตลาดอุปกรณ์การเกษตร"
+],
+"a": 3,
+"e": "ล้มเหลวให้ข้อมูลและประสบการณ์สำหรับการปรับปรุงเทคโนโลยีต่อไป; ส่วนอื่นไม่เกี่ยว"
+},
+{
+"tag": "ความรู้พื้นฐาน: Machine Learning",
+"q": "วิธีการของ supervised learning คืออะไร?",
+"o": [
+"แบ่งข้อมูลโดยอัตโนมัติเพื่อหากลุ่ม",
+"ใช้ข้อมูลที่มีป้ายกำกับเพื่อฝึกโมเดล",
+"ให้รางวัลเมื่อโมเดลทำงานถูกต้อง",
+"สร้างโมเดลโดยไม่มีข้อมูลใดเลย",
+"ใช้การเสริมแรงเพื่อให้โมเดลเรียนรู้"
+],
+"a": 1,
+"e": "Supervised เรียนจากข้อมูลที่ระบุผลลัพธ์ (label) แล้วฝึกโมเดล; อื่นเป็น unsupervised หรือ reinforcement"
+},
+{
+"tag": "ความรู้พื้นฐาน: ไฮโดรเจนสีเขียว",
+"q": "ไฮโดรเจนสีเขียวผลิตโดยใช้กระบวนการใดเพื่อลด CO₂?",
+"o": [
+"ไฟฟ้าจากพลังงานหมุนเวียนทำ electrolysis ของน้ำ",
+"การสังเคราะห์จากก๊าซธรรมชาติด้วยการเผาไหม้",
+"แยกฮีเลียมจากอากาศแล้วผสมกับไฮโดรเจน",
+"การใช้เชื้อเพลิงฟอสซิลแล้วทำการกรอง",
+"การรีไซเคิลแบตเตอรี่เก่าเป็นไฮโดรเจน"
+],
+"a": 0,
+"e": "ใช้ไฟฟ้าทดแทนจากพลังงานหมุนเวียนทำ electrolysis ทำให้ไม่มี CO₂; อื่นใช้แหล่งฟอสซิลหรือวิธีที่ไม่เกี่ยว"
+},
+{
+"tag": "ความรู้พื้นฐาน: MRI",
+"q": "AI ที่ฝึกด้วยข้อมูล MRI 1.5 T และ 3 T มีจุดประสงค์เพื่ออะไร?",
+"o": [
+"เพิ่มความเร็วของเครื่อง MRI",
+"ลดค่าใช้จ่ายการผลิตเครื่อง MRI",
+"ทำให้ MRI สามารถสแกนได้ในอากาศ",
+"แปลงภาพ MRI เป็นเสียงเพื่อผู้พิการ",
+"ช่วยวินิจฉัยเนื้องอกด้วยความแม่นยำสูง"
+],
+"a": 4,
+"e": "โมเดล AI วิเคราะห์ลักษณะของเนื้องอกในภาพ MRI เพื่อช่วยแพทย์; อื่นไม่ใช่เป้าหมายของการฝึก"
+},
+{
+"tag": "พื้นฐาน: เคมีสิ่งแวดล้อม",
+"q": "GWP ของก๊าซมีความหมายอย่างไร?",
+"o": [
+"ปริมาณก๊าซที่ปล่อยต่อปีในประเทศไทย",
+"ค่าใช้จ่ายในการจับก๊าซจากอากาศ",
+"อายุการอยู่ของก๊าซในชั้นบรรยากาศ",
+"อัตราการไหลของก๊าซในระบบท่อ",
+"ค่าที่บ่งบอกศักยภาพการทำให้เกิดผลกระทบเรือนกระจกเทียบกับ CO₂"
+],
+"a": 4,
+"e": "GWP (Global Warming Potential) วัดผลกระทบต่อการร้อนของโลกเทียบกับ CO₂; ส่วนอื่นเป็นคำนิยามที่ไม่ถูกต้อง"
+}
+];
+
+const L="ABCDE";
+const list=document.getElementById("list"),sum=document.getElementById("sum");
+let answered,score;
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function build(){
+  answered=0;score=0;sum.style.display="none";
+  list.innerHTML="";
+  QUESTIONS.forEach((x,i)=>{
+    const d=document.createElement("div");d.className="q";
+    d.innerHTML='<span class="tag">'+esc(x.tag)+'</span><h2>'+(i+1)+'. '+esc(x.q)+'</h2>'+
+      x.o.map((t,j)=>'<button class="opt" data-j="'+j+'"><b>'+L[j]+'.</b><span>'+esc(t)+'</span></button>').join("")+
+      '<div class="exp" hidden></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(d,x,+b.dataset.j)));
+    list.appendChild(d);
+  });
+  upd();
+}
+
+function pick(d,x,j){
+  const bs=d.querySelectorAll(".opt");
+  bs.forEach(b=>b.disabled=true);
+  bs[x.a].classList.add("correct");
+  const ok=j===x.a;
+  if(!ok)bs[j].classList.add("wrong");
+  const ex=d.querySelector(".exp");
+  ex.hidden=false;
+  ex.innerHTML='<div class="res '+(ok?'ok':'no')+'">'+(ok?'ถูกต้อง':'ไม่ถูกต้อง')+' · คำตอบที่ถูกคือ '+L[x.a]+'</div>'+esc(x.e);
+  answered++;if(ok)score++;
+  upd();
+  if(answered===QUESTIONS.length)finish();
+}
+
+function upd(){
+  document.getElementById("count").textContent="ตอบแล้ว "+answered+" / "+QUESTIONS.length;
+  document.getElementById("pb").style.width=(answered/QUESTIONS.length*100)+"%";
+}
+
+function finish(){
+  const p=Math.round(score/QUESTIONS.length*100);
+  sum.innerHTML='<div>สรุปผล</div><div class="big">'+score+' / '+QUESTIONS.length+'</div><div>คิดเป็น '+p+'%</div>'+
+    '<button class="restart" id="rs">เริ่มใหม่</button>';
+  sum.style.display="block";
+  document.getElementById("rs").addEventListener("click",()=>{build();window.scrollTo({top:0,behavior:"smooth"})});
+  sum.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+build();
+</script>
+</body>
+</html>
