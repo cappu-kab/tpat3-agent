@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบ TPAT3 ข่าวสารและความรู้ 13 ธ.ค. 2026</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#1d2433;--muted:#5a6578;--line:#cfd6e3;--ok:#1e8e4e;--okbg:#e3f6ea;--bad:#c62828;--badbg:#fde8e8;--pri:#2457c5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Tahoma",system-ui,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:8px 0 4px}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;font-weight:600}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.q h2{font-size:1.05rem;margin:0 0 10px;line-height:1.55}
+.tag{display:inline-block;font-size:.78rem;color:var(--pri);background:#e6edfb;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:#fff;color:var(--text);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri);background:#f3f7ff}
+.opt b{flex:0 0 1.6em}
+.opt:disabled{cursor:default;color:var(--text);opacity:1}
+.opt.correct{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.exp{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f1f3f8;border-left:4px solid var(--pri);font-size:.96rem}
+.exp .res{font-weight:700;margin-bottom:4px}
+.exp .res.ok{color:var(--ok)}.exp .res.no{color:var(--bad)}
+#sum{display:none;background:var(--card);border:2px solid var(--pri);border-radius:12px;padding:18px;text-align:center;margin:18px 0}
+#sum .big{font-size:2rem;font-weight:700;color:var(--pri)}
+button.restart{font:inherit;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 22px;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>แบบทดสอบ TPAT3 ข่าวสารและความรู้</h1>
+  <div class="sub">ประจำวันที่ 13 ธ.ค. 2026 · 10 ข้อ · เลือกคำตอบแล้วล็อกทันที พร้อมเฉลย</div>
+  <div class="bar"><span id="count">ตอบแล้ว 0 / 10</span><div class="prog"><i id="pb"></i></div></div>
+  <div id="list"></div>
+  <div id="sum"></div>
+</div>
+<script>
+const QUESTIONS = [
+{
+"tag": "ข่าว: AI‑Thailand cooperation",
+"q": "การแลกเปลี่ยนความรู้และทรัพยากร AI ระหว่างจีนและไทยจะส่งผลอย่างไรต่อเศรษฐกิจไทย?",
+"o": [
+"ทำให้เทคโนโลยี AI ของไทยอ่อนแอลงเนื่องจากการแข่งขันสูง",
+"เพิ่มศักยภาพการผลิต AI ของไทยและสร้างงาน R&D",
+"ลดการส่งออกเทคโนโลยีดิจิทัลของไทย",
+"ทำให้ตลาดงานด้าน AI ลดลง",
+"ไม่มีผลต่ออุตสาหกรรมอื่น"
+],
+"a": 1,
+"e": "หลักการระบุว่าแลกเปลี่ยนความรู้ AI จะเพิ่มศักยภาพการผลิตและสร้างงาน R&D; ตัวเลือกอื่นเป็นผลลบที่ไม่สอดคล้องกับผลกระทบที่ระบุ"
+},
+{
+"tag": "ข่าว: ดาวเทียมเรดาร์ CHORUS",
+"q": "เทคโนโลยีเรดาร์ดาวเทียม CHORUS‑C/X ช่วยพยากรณ์พายุได้ดีขึ้นเพราะอะไร?",
+"o": [
+"มีความละเอียดภาพต่ำแต่ครอบคลุมพื้นที่กว้าง",
+"ใช้แสงอินฟราเรดซึ่งถูกเมฆบัง",
+"ตรวจจับพื้นดินและน้ำได้ทุกสภาพอากาศแบบเรียลไทม์",
+"ทำงานเฉพาะช่วงกลางวันเท่านั้น",
+"ต้องพึ่งพาข้อมูลจากสถานีอากาศเท่านั้น"
+],
+"a": 2,
+"e": "หลักการระบุว่าเทคโนโลยีเรดาร์ทำงานในทุกสภาพอากาศและเรียลไทม์; อื่นเป็นข้อจำกัดที่ไม่ตรงกับหลักการ"
+},
+{
+"tag": "ข่าว: นโยบาย EV ปรับใหม่",
+"q": "การปรับเงื่อนไขสิทธิพิเศษสำหรับ EV มีเป้าหมายหลักอะไร?",
+"o": [
+"จำกัดการผลิต EV เพื่อลดอุปทานในตลาด",
+"ดึงดูดการลงทุนกว่า 4 พันล้านดอลลาร์และส่งออก EV",
+"เพิ่มภาษีนำเข้าอุปกรณ์ชิ้นส่วน EV",
+"ห้ามผู้ผลิตต่างชาติเข้าตลาดไทย",
+"ส่งเสริมการใช้รถไฟฟ้าแทน EV"
+],
+"a": 1,
+"e": "ผลกระทบระบุว่าปรับเพื่อดึงการลงทุนและส่งออก; ตัวเลือกอื่นไม่สอดคล้องหรือเป็นการจำกัด"
+},
+{
+"tag": "ข่าว: แผนเปลี่ยนยานเก่าเป็น EV",
+"q": "แผนลงทุน 700 ล้านดอลลาร์เพื่อเปลี่ยนยานพาหนะเก่าเป็น EV มีผลโดยตรงอะไร?",
+"o": [
+"ทำให้จำนวนรถยนต์สาธารณะลดลงอย่างมาก",
+"เพิ่มการใช้เชื้อเพลิงฟอสซิลในภาคขนส่ง",
+"ทำให้ค่าไฟฟ้าสูงขึ้นอย่างต่อเนื่อง",
+"ไม่มีผลต่อการปล่อยก๊าซเรือนกระจก",
+"กระตุ้นการผลิตชิ้นส่วน EV ภายในประเทศและลดการพึ่งนำเข้า"
+],
+"a": 4,
+"e": "หลักการบ่งบอกว่าต้องลดการพึ่งนำเข้าและกระตุ้นชิ้นส่วน EV; ตัวเลือกอื่นเป็นผลลบหรือไม่มีความเกี่ยวข้อง"
+},
+{
+"tag": "ข่าว: ชุมชนต่อสู้กัดเซาะ",
+"q": "การใช้ป่าแมงกะพรุนและบังโคลนเป็นวิธีธรรมชาติ (nature‑based solution) ช่วยอะไร?",
+"o": [
+"ทำให้ระดับน้ำทะเลลดลงทั่วโลก",
+"เพิ่มอัตราการสูญเสียดินในพื้นที่ชายฝั่ง",
+"ทำให้ปลูกพืชเกษตรได้ยากขึ้น",
+"เพิ่มความยืดหยุ่นของชายฝั่งต่อการเปลี่ยนแปลงสภาพอากาศ",
+"ลดความหลากหลายทางชีวภาพของชายฝั่ง"
+],
+"a": 3,
+"e": "ผลกระทบบอกว่าช่วยลดการสูญเสียดินและเพิ่มความยืดหยุ่น; ตัวเลือกอื่นเป็นผลเสียหรือไม่เกี่ยวข้อง"
+},
+{
+"tag": "ข่าว: กราฟีนจาก CO₂",
+"q": "การผลิตกราฟีนจาก CO₂ ที่อัตรา 1 kg/วัน มีประโยชน์ต่ออุตสาหกรรมอะไรเป็นหลัก?",
+"o": [
+"สนับสนุนการพัฒนาแบตเตอรี่ EV และอุปกรณ์อิเล็กทรอนิกส์ขั้นสูง",
+"ทำให้ราคาน้ำมันเพิ่มสูงขึ้น",
+"ลดปริมาณการผลิตเซรามิกในอุตสาหกรรมยานยนต์",
+"ทำให้การผลิตเหล็กมีประสิทธิภาพสูงขึ้น",
+"เพิ่มการใช้โพลีเมอร์ในบรรจุภัณฑ์"
+],
+"a": 0,
+"e": "ผลกระทบระบุว่ากราฟีนใช้ในแบตเตอรี่ EVและอิเล็กทรอนิกส์; อื่นไม่มีความสัมพันธ์"
+},
+{
+"tag": "ความรู้พื้นฐาน: UAV navigation",
+"q": "ระบบนำทาง UAV ผสานข้อมูลจากอะไรเพื่อความแม่นยำในทุกสภาพแวดล้อม?",
+"o": [
+"เฉพาะ GPS อย่างเดียว",
+"แค่การใช้แผนที่ดิจิทัลเท่านั้น",
+"พึ่งพาเพียงเซ็นเซอร์อุณหภูมิ",
+"ใช้สัญญาณวิทยุเท่านั้น",
+"ดาวเทียม, IMU, และเซ็นเซอร์ AI"
+],
+"a": 4,
+"e": "หลักการระบุว่ารวมดาวเทียม, IMU, เซ็นเซอร์ AI; ตัวเลือกอื่นขาดส่วนสำคัญ"
+},
+{
+"tag": "ความรู้พื้นฐาน: เซลล์แสงอาทิตย์",
+"q": "หลักการของ photovoltaic คืออะไร?",
+"o": [
+"แปลงแสงเป็นไฟฟ้าผ่านวัสดุที่มี band‑gap",
+"สะสมพลังงานความร้อนแล้วปล่อยเป็นไฟฟ้า",
+"ใช้การสั่นของโมเลกุลเพื่อสร้างกระแส",
+"เปลี่ยนพลังงานเคมีเป็นไฟฟ้าโดยตรง",
+"ทำงานเฉพาะในยามค่ำคืน"
+],
+"a": 0,
+"e": "photovoltaic principle คือการแปลงแสงโดยวัสดุที่มี band‑gap; อื่นเป็นคำอธิบายของเทคโนโลยีอื่น"
+},
+{
+"tag": "ความรู้พื้นฐาน: PM2.5",
+"q": "PM2.5 มีผลอย่างไรต่อสุขภาพของมนุษย์?",
+"o": [
+"ทำให้ระดับน้ำตาลในเลือดลดลงอย่างทันที",
+"ส่งเสริมการเจริญเติบโตของเซลล์ผิวหนัง",
+"เพิ่มความเสี่ยงโรคระบบทางเดินหายใจและหัวใจ",
+"ทำให้ความดันโลหิตสูงขึ้นในสัตว์เลี้ยงเท่านั้น",
+"ไม่มีผลต่อระบบประสาท"
+],
+"a": 2,
+"e": "PM2.5 เป็นฝุ่นละอองที่เข้าสู่ปอดและเพิ่มความเสี่ยงโรคระบบทางเดินหายใจและหัวใจ; ตัวเลือกอื่นไม่ตรง"
+},
+{
+"tag": "ความรู้พื้นฐาน: วัสดุศาสตร์ โลหะผสม",
+"q": "การผสมโลหะสองชนิดเพื่อให้ได้ความแข็งแรงและความเหนียวที่ดีเรียกว่าอะไร?",
+"o": [
+"การทำคอมโพสิตที่ใช้ไฟเบอร์",
+"การเคลือบผิวด้วยสีพิเศษ",
+"การหลอมกลับเป็นโลหะดิบ",
+"การทำ alloy (โลหะผสม)",
+"การทำแผ่นฟิล์มบาง"
+],
+"a": 3,
+"e": "โลหะผสม (alloy) ให้คุณสมบัติเพิ่มความแข็งและความเหนียว; อื่นเป็นกระบวนการหรือวัสดุประเภทอื่น"
+}
+];
+
+const L="ABCDE";
+const list=document.getElementById("list"),sum=document.getElementById("sum");
+let answered,score;
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function build(){
+  answered=0;score=0;sum.style.display="none";
+  list.innerHTML="";
+  QUESTIONS.forEach((x,i)=>{
+    const d=document.createElement("div");d.className="q";
+    d.innerHTML='<span class="tag">'+esc(x.tag)+'</span><h2>'+(i+1)+'. '+esc(x.q)+'</h2>'+
+      x.o.map((t,j)=>'<button class="opt" data-j="'+j+'"><b>'+L[j]+'.</b><span>'+esc(t)+'</span></button>').join("")+
+      '<div class="exp" hidden></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(d,x,+b.dataset.j)));
+    list.appendChild(d);
+  });
+  upd();
+}
+
+function pick(d,x,j){
+  const bs=d.querySelectorAll(".opt");
+  bs.forEach(b=>b.disabled=true);
+  bs[x.a].classList.add("correct");
+  const ok=j===x.a;
+  if(!ok)bs[j].classList.add("wrong");
+  const ex=d.querySelector(".exp");
+  ex.hidden=false;
+  ex.innerHTML='<div class="res '+(ok?'ok':'no')+'">'+(ok?'ถูกต้อง':'ไม่ถูกต้อง')+' · คำตอบที่ถูกคือ '+L[x.a]+'</div>'+esc(x.e);
+  answered++;if(ok)score++;
+  upd();
+  if(answered===QUESTIONS.length)finish();
+}
+
+function upd(){
+  document.getElementById("count").textContent="ตอบแล้ว "+answered+" / "+QUESTIONS.length;
+  document.getElementById("pb").style.width=(answered/QUESTIONS.length*100)+"%";
+}
+
+function finish(){
+  const p=Math.round(score/QUESTIONS.length*100);
+  sum.innerHTML='<div>สรุปผล</div><div class="big">'+score+' / '+QUESTIONS.length+'</div><div>คิดเป็น '+p+'%</div>'+
+    '<button class="restart" id="rs">เริ่มใหม่</button>';
+  sum.style.display="block";
+  document.getElementById("rs").addEventListener("click",()=>{build();window.scrollTo({top:0,behavior:"smooth"})});
+  sum.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+build();
+</script>
+</body>
+</html>
