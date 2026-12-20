@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบ TPAT3 ข่าวสารและความรู้ 20 ธ.ค. 2026</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#1d2433;--muted:#5a6578;--line:#cfd6e3;--ok:#1e8e4e;--okbg:#e3f6ea;--bad:#c62828;--badbg:#fde8e8;--pri:#2457c5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Tahoma",system-ui,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:8px 0 4px}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;font-weight:600}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.q h2{font-size:1.05rem;margin:0 0 10px;line-height:1.55}
+.tag{display:inline-block;font-size:.78rem;color:var(--pri);background:#e6edfb;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:#fff;color:var(--text);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri);background:#f3f7ff}
+.opt b{flex:0 0 1.6em}
+.opt:disabled{cursor:default;color:var(--text);opacity:1}
+.opt.correct{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.exp{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f1f3f8;border-left:4px solid var(--pri);font-size:.96rem}
+.exp .res{font-weight:700;margin-bottom:4px}
+.exp .res.ok{color:var(--ok)}.exp .res.no{color:var(--bad)}
+#sum{display:none;background:var(--card);border:2px solid var(--pri);border-radius:12px;padding:18px;text-align:center;margin:18px 0}
+#sum .big{font-size:2rem;font-weight:700;color:var(--pri)}
+button.restart{font:inherit;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 22px;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>แบบทดสอบ TPAT3 ข่าวสารและความรู้</h1>
+  <div class="sub">ประจำวันที่ 20 ธ.ค. 2026 · 10 ข้อ · เลือกคำตอบแล้วล็อกทันที พร้อมเฉลย</div>
+  <div class="bar"><span id="count">ตอบแล้ว 0 / 10</span><div class="prog"><i id="pb"></i></div></div>
+  <div id="list"></div>
+  <div id="sum"></div>
+</div>
+<script>
+const QUESTIONS = [
+{
+"tag": "ข่าว: 2024 ลดการพึ่งพาไฟฟ้าจากถ่านหิน",
+"q": "ทำไมโครงการ U‑Tapao Solar 18 MW จึงสนับสนุนเป้าหมาย Green Leap ของไทย?",
+"o": [
+"เพราะผลิตไฟฟ้าจากแสงอาทิตย์ ลดการปล่อย CO₂ และเพิ่มความมั่นคงด้านพลังงาน",
+"เพราะสร้างงานก่อสร้างหลายพันตำแหน่งในระยะสั้น",
+"เพราะช่วยลดค่าไฟฟ้าผู้บริโภคในระยะยาวโดยตรง",
+"เพราะเป็นโครงการที่ได้รับการสนับสนุนจากองค์กรระหว่างประเทศ",
+"เพราะใช้เทคโนโลยีแบตเตอรี่ใหม่ที่ยังอยู่ในขั้นทดลอง"
+],
+"a": 0,
+"e": "ข้อแรกอธิบายผลกระทบตรงต่อการลดคาร์บอนและความมั่นคงไฟฟ้า ส่วนข้ออื่นเป็นผลกระทบเชิงอ้อมหรือยังไม่ยืนยัน"
+},
+{
+"tag": "ข่าว: 2024 ภัยพิบัติ ดินโคลนไหลภูเก็ต",
+"q": "การเฝ้าระวังปริมาณฝนช่วยลดความเสี่ยงจากดินโคลนไหลอย่างไร?",
+"o": [
+"ทำให้ผู้ก่อสร้างหยุดงานชั่วคราวเพื่อประหยัดค่าใช้จ่าย",
+"เพิ่มความเร็วของน้ำไหลเพื่อทำลายดินโคลน",
+"ทำให้ฝนตกน้อยลงโดยการปล่อยสารเคมีในอากาศ",
+"สามารถแจ้งเตือนล่วงหน้าให้ชุมชนอพยพก่อนเกิด landslide",
+"ลดจำนวนคนที่อพยพเนื่องจากความเชื่อมั่นในเทคโนโลยี"
+],
+"a": 3,
+"e": "ข้อแรกเป็นกลไกการเตือนล่วงหน้า ข้ออื่นไม่ได้ช่วยลดความเสี่ยงหรือเป็นข้อมูลที่ไม่ถูกต้อง"
+},
+{
+"tag": "ข่าว: 2024 ภาษี EV 35%",
+"q": "การตั้งอัตราภาษีสรรพสามิต 35% สำหรับรถยนต์ไฟฟ้านำเข้าช่วยกระตุ้นอะไรในประเทศ?",
+"o": [
+"กระตุ้นการผลิตชิ้นส่วน EV ภายในประเทศและเพิ่มงานคุณภาพ",
+"ทำให้ราคารถ EV สูงขึ้นเพื่อเพิ่มกำไรของผู้ขาย",
+"ทำให้ผู้บริโภคเลือกใช้รถยนต์ดีเซลแทน",
+"ส่งเสริมการนำเข้าเพิ่มเพื่อให้ตลาดขยายเร็ว",
+"ลดภาษีสำหรับรถยนต์น้ำมันเพื่อสมดุลการตลาด"
+],
+"a": 0,
+"e": "ข้อแรกสอดคล้องกับแนวโน้มกระตุ้นอุตสาหกรรมภายใน ข้ออื่นเป็นผลลบหรือไม่เกี่ยวข้อง"
+},
+{
+"tag": "ข่าว: 2024 AI‑Governance แผน 2026",
+"q": "การใช้กรอบกำกับดูแล AI ระดับสากลช่วยเพิ่มอะไรให้กับผู้ใช้ในไทย?",
+"o": [
+"ทำให้ AI ทำงานเร็วขึ้นโดยไม่ต้องตรวจสอบ",
+"เพิ่มความเชื่อมั่นว่าระบบ AI จะปลอดภัยและโปร่งใส",
+"ทำให้ทุกบริษัทต้องใช้ AI ฟรี",
+"ทำให้ AI สามารถทำงานโดยไม่ต้องใช้พลังงานไฟฟ้า",
+"ทำให้ AI แทนที่มนุษย์ในทุกอาชีพ"
+],
+"a": 1,
+"e": "ข้อแรกอธิบายการเพิ่มความเชื่อมั่น ข้ออื่นเป็นการอ้างสิทธิ์เกินจริง"
+},
+{
+"tag": "ความรู้พื้นฐาน: 2024 ไฮโดรเจนสีเขียว",
+"q": "ไฮโดรเจนสีเขียวผลิตโดยกระบวนการใดและทำให้เกิดประโยชน์อย่างไร?",
+"o": [
+"เผาน้ำมันเพื่อให้ได้ไฮโดรเจนและปล่อย CO₂ มาก",
+"แยกน้ำด้วยไฟฟ้าจากพลังงานทดแทน ไม่ปล่อย CO₂",
+"ใช้แก๊สธรรมชาติโดยเพิ่มคาร์บอนดายออกซายด์",
+"ดัดแปลงพืชให้สังเคราะห์ไฮโดรเจนโดยใช้แสงอาทิตย์",
+"สกัดไฮโดรเจนจากถ่านหินโดยกระบวนการไฮโดรไทเทเนชัน"
+],
+"a": 1,
+"e": "ข้อแรกอธิบายกระบวนการอิเล็กโตรลิซิสที่เป็นสีเขียว ข้ออื่นไม่ใช่สีเขียวหรือเป็นเทคโนโลยีอื่น"
+},
+{
+"tag": "ความรู้พื้นฐาน: 2024 เครื่องบินรบและ BVRAAM",
+"q": "การอัปเกรดเครื่องบินรบด้วยเทคโนโลยี BVRAAM มีผลอย่างไรต่อความมั่นคงของประเทศ?",
+"o": [
+"ทำให้เครื่องบินบินช้าลงและใช้เชื้อเพลิงมากขึ้น",
+"ทำให้ต้องพึ่งพาอาวุธจากต่างประเทศเพิ่มขึ้น",
+"ลดความสามารถในการยิงของเครื่องบินโดยรวม",
+"ทำให้ค่าใช้จ่ายการบำรุงรักษาเพิ่มอย่างมาก",
+"เพิ่มศักยภาพการต่อสู้และลดการพึ่งพาอาวุธต่างประเทศ"
+],
+"a": 4,
+"e": "ข้อแรกอธิบายการเพิ่มศักยภาพและความอิสระ ข้ออื่นเป็นผลเสียหรือไม่สอดคล้อง"
+},
+{
+"tag": "ข่าว: 2024 ปล่อยฉลามเสืออินโด‑แปซิฟิก",
+"q": "ทำไมการเพาะพันธุ์และปล่อยฉลามเสือกลับสู่ธรรมชาติถึงช่วยฟื้นฟูความหลากหลายทางชีวภาพ?",
+"o": [
+"ทำให้ชาวประมงจับฉลามได้ง่ายขึ้นเพื่อขาย",
+"ทำให้ทะเลกลายเป็นแหล่งท่องเที่ยวดำน้ำเชิงพาณิชย์เท่านั้น",
+"ลดจำนวนสัตว์อื่นที่แข่งขันกับฉลามในระบบนิเวศ",
+"ทำให้ระดับน้ำทะเลสูงขึ้นโดยตรง",
+"เพิ่มจำนวนประชากรฉลามในระบบนิเวศทะเลและส่งผลเชิงบวกต่อโซ่อาหาร"
+],
+"a": 4,
+"e": "ข้อแรกอธิบายบทบาทของฉลามในโซ่อาหาร ข้ออื่นเป็นผลลบหรือไม่มีหลักฐาน"
+},
+{
+"tag": "ความรู้พื้นฐาน: 2024 แร่หายากและห่วงโซ่อุปทาน",
+"q": "ทำไมแร่หายากจึงเป็นกลยุทธ์สำคัญสำหรับอุตสาหกรรมเทคโนโลยีของไทย?",
+"o": [
+"เป็นสารที่ใช้ทำปุ๋ยเกษตรเท่านั้น",
+"เป็นวัตถุดิบที่ไม่มีการนำเข้าจากต่างประเทศ",
+"เป็นวัสดุที่ใช้ในอุตสาหกรรมอาหารและเครื่องดื่ม",
+"เป็นวัสดุจำเป็นสำหรับชิ้นส่วนอิเล็กทรอนิกส์และพลังงานสะอาด",
+"เป็นสารที่ไม่มีผลต่อเทคโนโลยีใด ๆ"
+],
+"a": 3,
+"e": "ข้อแรกชี้ว่ามีบทบาทสำคัญในเทคโนโลยีและพลังงานสะอาด ข้ออื่นเป็นข้อมูลที่ไม่เกี่ยวข้อง"
+},
+{
+"tag": "คณิตศาสตร์: 2024 การคำนวณผลกระทบ CO₂",
+"q": "โครงการพลังงานแสงอาทิตย์ 18 MW ลดการใช้ถ่านหิน 0.5 Mt CO₂ ต่อปี การลดนี้คิดเป็นกี่เปอร์เซ็นต์ของการปล่อย CO₂ ไทย 5 Mt/ปี?",
+"o": [
+"5%",
+"20%",
+"10%",
+"2%",
+"15%"
+],
+"a": 2,
+"e": "0.5 Mt ÷ 5 Mt = 0.1 = 10% ข้ออื่นคำนวณผิด"
+},
+{
+"tag": "คณิตศาสตร์: 2024 ตัวเลขพื้นฐาน",
+"q": "ถ้าต้นทุนการติดตั้งระบบโซลาร์เซลล์ต่อกิโลวัตต์คือ 30,000 บาท และโครงการขนาด 18 MW ต้องใช้เงินเท่าใด?",
+"o": [
+"180 ล้านบาท",
+"900 ล้านบาท",
+"540 ล้านบาท",
+"360 ล้านบาท",
+"720 ล้านบาท"
+],
+"a": 2,
+"e": "18 MW = 18,000 kW × 30,000 บาท = 540,000,000 บาท = 540 ล้านบาท"
+}
+];
+
+const L="ABCDE";
+const list=document.getElementById("list"),sum=document.getElementById("sum");
+let answered,score;
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function build(){
+  answered=0;score=0;sum.style.display="none";
+  list.innerHTML="";
+  QUESTIONS.forEach((x,i)=>{
+    const d=document.createElement("div");d.className="q";
+    d.innerHTML='<span class="tag">'+esc(x.tag)+'</span><h2>'+(i+1)+'. '+esc(x.q)+'</h2>'+
+      x.o.map((t,j)=>'<button class="opt" data-j="'+j+'"><b>'+L[j]+'.</b><span>'+esc(t)+'</span></button>').join("")+
+      '<div class="exp" hidden></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(d,x,+b.dataset.j)));
+    list.appendChild(d);
+  });
+  upd();
+}
+
+function pick(d,x,j){
+  const bs=d.querySelectorAll(".opt");
+  bs.forEach(b=>b.disabled=true);
+  bs[x.a].classList.add("correct");
+  const ok=j===x.a;
+  if(!ok)bs[j].classList.add("wrong");
+  const ex=d.querySelector(".exp");
+  ex.hidden=false;
+  ex.innerHTML='<div class="res '+(ok?'ok':'no')+'">'+(ok?'ถูกต้อง':'ไม่ถูกต้อง')+' · คำตอบที่ถูกคือ '+L[x.a]+'</div>'+esc(x.e);
+  answered++;if(ok)score++;
+  upd();
+  if(answered===QUESTIONS.length)finish();
+}
+
+function upd(){
+  document.getElementById("count").textContent="ตอบแล้ว "+answered+" / "+QUESTIONS.length;
+  document.getElementById("pb").style.width=(answered/QUESTIONS.length*100)+"%";
+}
+
+function finish(){
+  const p=Math.round(score/QUESTIONS.length*100);
+  sum.innerHTML='<div>สรุปผล</div><div class="big">'+score+' / '+QUESTIONS.length+'</div><div>คิดเป็น '+p+'%</div>'+
+    '<button class="restart" id="rs">เริ่มใหม่</button>';
+  sum.style.display="block";
+  document.getElementById("rs").addEventListener("click",()=>{build();window.scrollTo({top:0,behavior:"smooth"})});
+  sum.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+build();
+</script>
+</body>
+</html>
