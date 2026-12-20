@@ -48,6 +48,7 @@ def ask(effort, system, user, tag, search=False, max_tokens=16000):
     """One call; returns the text inside <tag>...</tag> (search narration and citation markers are discarded)."""
     kwargs = {"tools": [{"type": "browser_search"}], "tool_choice": "required"} if search else {}
     problem = ""
+    print(f"[{tag}] prompt chars: {len(system) + len(user)}", flush=True)  # to size prompts against Groq's 8000 TPM cap
     for attempt in range(4):
         try:
             r = client().chat.completions.create(
@@ -276,10 +277,15 @@ def quiz_issues(qs):
     return issues
 
 
+def slim(qs):
+    """Questions without explanations, for revision prompts (the model rewrites them)."""
+    return [{k: v for k, v in q.items() if k != "e"} for q in qs]
+
+
 def make_quiz():
     d = today()
-    digests = sorted((ROOT / "digests").glob("*.md"))[-4:]
-    material = "\n\n".join(compact(p.read_text(encoding="utf-8")) for p in digests)
+    digests = sorted((ROOT / "digests").glob("*.md"))[-3:]
+    material = "\n\n".join(compact(p.read_text(encoding="utf-8")) for p in digests)[-2500:]  # newest kept; the whole request must stay under 8000 TPM
     found = "\n".join(random.sample(topic_bank(), 4))
     system = (
         "You are the Worker writing a Thai TPAT3 weekly quiz. Output ONLY one strictly valid JSON array inside <quiz></quiz> tags: "
@@ -304,13 +310,13 @@ misconceptions, not absurd; no options that are also true; put the CORRECT optio
         issues = quiz_issues(qs)
         if not issues:
             break
-        qs = draft_quiz(system, base + f"\n\nPrevious JSON:\n{json.dumps(qs, ensure_ascii=False)}\n\nFix:\n{issues}")
+        qs = draft_quiz(system, base + f"\n\nPrevious JSON:\n{json.dumps(slim(qs), ensure_ascii=False)}\n\nFix:\n{issues}")
     issues = quiz_issues(qs)
     if issues:
         sys.exit(f"quiz validation failed: {issues}")
-    rv = review("quiz (check every answer key is correct and unique)", json.dumps(qs, ensure_ascii=False, indent=1) + "\n\nSource digests:\n" + material[:3500])
+    rv = review("quiz (check every answer key is correct and unique)", json.dumps(qs, ensure_ascii=False) + "\n\nSource digests:\n" + material)
     if not rv["approved"]:
-        qs = draft_quiz(system, base + f"\n\nPrevious JSON:\n{json.dumps(qs, ensure_ascii=False)}\n\nReviewer issues to fix:\n{str(rv['issues'])[:1500]}")
+        qs = draft_quiz(system, base + f"\n\nPrevious JSON:\n{json.dumps(slim(qs), ensure_ascii=False)}\n\nReviewer issues to fix:\n{str(rv['issues'])[:1500]}")
         issues = quiz_issues(qs)
         if issues:
             sys.exit(f"revised quiz validation failed: {issues}")
