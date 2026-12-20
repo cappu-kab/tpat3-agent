@@ -174,18 +174,19 @@ The single foundational item MUST be about this topic: {foundational}.
 --- format example ---
 {read('digests/2026-11-19.md')}"""
     md = ask(WORKER, system, user, "digest", search=True)
+    base = user.split("\n--- ")[0]  # revisions drop the reference files: Groq rejects requests over 8000 tokens (413)
     for _ in range(2):
         issues = digest_issues(md)
         if not issues:
             break
-        md = ask(WORKER, system, user + f"\n\nYour previous draft:\n{md}\n\nFix these problems:\n{issues}", "digest", search=True)
+        md = ask(WORKER, system, base + f"\n\nYour previous draft:\n{md}\n\nFix these problems:\n{issues}", "digest", search=True)
     issues = digest_issues(md)
     if issues:
         sys.exit(f"digest validation failed: {issues}")
     if d.weekday() == 6:
         rv = review("digest", md)
         if not rv["approved"]:
-            md = ask(WORKER, system, user + f"\n\nDraft:\n{md}\n\nReviewer issues to fix:\n{rv['issues']}", "digest", search=True)
+            md = ask(WORKER, system, base + f"\n\nDraft:\n{md}\n\nReviewer issues to fix:\n{rv['issues']}", "digest", search=True)
             issues = digest_issues(md)
             if issues:
                 sys.exit(f"revised digest validation failed: {issues}")
@@ -298,17 +299,18 @@ misconceptions, not absurd; no options that are also true; put the CORRECT optio
 --- foundational topics to use (one question each) ---
 {found}"""
     qs = draft_quiz(system, user)
+    base = user.split("\n--- ")[0] + "\n--- digests ---\n" + material[:2000]  # smaller: previous JSON must fit under 8000 TPM
     for _ in range(2):
         issues = quiz_issues(qs)
         if not issues:
             break
-        qs = draft_quiz(system, user + f"\n\nPrevious JSON:\n{json.dumps(qs, ensure_ascii=False)}\n\nFix:\n{issues}")
+        qs = draft_quiz(system, base + f"\n\nPrevious JSON:\n{json.dumps(qs, ensure_ascii=False)}\n\nFix:\n{issues}")
     issues = quiz_issues(qs)
     if issues:
         sys.exit(f"quiz validation failed: {issues}")
     rv = review("quiz (check every answer key is correct and unique)", json.dumps(qs, ensure_ascii=False, indent=1) + "\n\nSource digests:\n" + material[:3500])
     if not rv["approved"]:
-        qs = draft_quiz(system, user + f"\n\nPrevious JSON:\n{json.dumps(qs, ensure_ascii=False)}\n\nReviewer issues to fix:\n{rv['issues']}")
+        qs = draft_quiz(system, base + f"\n\nPrevious JSON:\n{json.dumps(qs, ensure_ascii=False)}\n\nReviewer issues to fix:\n{rv['issues']}")
         issues = quiz_issues(qs)
         if issues:
             sys.exit(f"revised quiz validation failed: {issues}")
