@@ -186,7 +186,7 @@ The single foundational item MUST be about this topic: {foundational}.
     if d.weekday() == 6:
         rv = review("digest", md)
         if not rv["approved"]:
-            md = ask(WORKER, system, base + f"\n\nDraft:\n{md}\n\nReviewer issues to fix:\n{rv['issues']}", "digest", search=True)
+            md = ask(WORKER, system, base + f"\n\nDraft:\n{md}\n\nReviewer issues to fix:\n{str(rv['issues'])[:1500]}", "digest", search=True)
             issues = digest_issues(md)
             if issues:
                 sys.exit(f"revised digest validation failed: {issues}")
@@ -299,7 +299,7 @@ misconceptions, not absurd; no options that are also true; put the CORRECT optio
 --- foundational topics to use (one question each) ---
 {found}"""
     qs = draft_quiz(system, user)
-    base = user.split("\n--- ")[0] + "\n--- digests ---\n" + material[:2000]  # smaller: previous JSON must fit under 8000 TPM
+    base = user.split("\n--- ")[0]  # no digests: the previous JSON already carries the facts and must fit under 8000 TPM
     for _ in range(2):
         issues = quiz_issues(qs)
         if not issues:
@@ -310,7 +310,7 @@ misconceptions, not absurd; no options that are also true; put the CORRECT optio
         sys.exit(f"quiz validation failed: {issues}")
     rv = review("quiz (check every answer key is correct and unique)", json.dumps(qs, ensure_ascii=False, indent=1) + "\n\nSource digests:\n" + material[:3500])
     if not rv["approved"]:
-        qs = draft_quiz(system, base + f"\n\nPrevious JSON:\n{json.dumps(qs, ensure_ascii=False)}\n\nReviewer issues to fix:\n{rv['issues']}")
+        qs = draft_quiz(system, base + f"\n\nPrevious JSON:\n{json.dumps(qs, ensure_ascii=False)}\n\nReviewer issues to fix:\n{str(rv['issues'])[:1500]}")
         issues = quiz_issues(qs)
         if issues:
             sys.exit(f"revised quiz validation failed: {issues}")
