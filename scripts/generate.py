@@ -12,6 +12,7 @@ import random
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import zoneinfo
 
@@ -115,30 +116,81 @@ def compact(md):
 
 
 # ---------- digest ----------
-def digest_issues(md):
+MONTHS = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
+RECENT_DAYS = 30  # item 1 must be published within this many days
+OLDER_DAYS = (45, 210)  # items 2-4: published this many days back (min, max)
+
+
+def norm_url(u):
+    p = urllib.parse.urlsplit(u.strip().rstrip(".,)"))
+    return p.netloc.lower().removeprefix("www.") + p.path.rstrip("/").lower()
+
+
+def themes():
+    rows = [[c.strip() for c in l.split("|")] for l in read("config/pdf5_themes.md").splitlines() if l.strip() and not l.startswith("#")]
+    return {r[0]: r for r in rows}
+
+
+def pick_themes(used, n=4):
+    """Least-recently-used PDF themes first (never-used first), random among ties."""
+    last = {}
+    for i, u in enumerate(used):
+        if u.get("theme"):
+            last[u["theme"]] = i
+    ids = list(themes())
+    random.shuffle(ids)
+    return sorted(ids, key=lambda t: last.get(t, -1))[:n]
+
+
+def source_date(item):
+    """Publish date from the 'แหล่งข่าว: ... (D Mon YYYY)' line, else None."""
+    tail = item.split("แหล่งข่าว")[-1]
+    m = re.search(r"(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?,?\s+(20\d\d)", tail)
+    if m and m.group(2).lower() in MONTHS:
+        return datetime.date(int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)))
+    m = re.search(r"(20\d\d)-(\d\d)-(\d\d)", tail)
+    return datetime.date(*map(int, m.groups())) if m else None
+
+
+def keywords(item):
+    m = re.search(r"Keyword:\*\*\s*(.+)", item)
+    return {k.strip().lower() for k in re.split(r"[•,]", m.group(1)) if k.strip()} if m else set()
+
+
+def digest_issues(md, d, used):
     issues = []
     items = re.split(r"\n(?=## )", md)[1:]
-    if not 3 <= len(items) <= 4:
-        issues.append(f"need 3-4 items, got {len(items)}")
-    news = 0
-    for it in items:
+    if len(items) != 4:
+        issues.append(f"need exactly 4 news items, got {len(items)}")
+    used_urls = {norm_url(u["url"]) for u in used if u["url"].startswith("http")}
+    used_kw = [set(u.get("keywords", [])) for u in used]
+    seen_urls = set()
+    for n, it in enumerate(items, 1):
         title = it.splitlines()[0]
         if "ความรู้พื้นฐาน" in title:
+            issues.append(f"item {n} is a foundational item; only news items are allowed")
+        urls = re.findall(r"https?://[^\s,)]+", it)
+        when = source_date(it)
+        if not urls or when is None:
+            issues.append(f"item {n} lacks source URL + dated source line 'แหล่งข่าว: NAME, URL (D Mon YYYY)': {title}")
             continue
-        news += 1
-        if not re.search(r"https?://\S+", it) or not re.search(r"\(.*(20\d\d|25\d\d).*\)", it.split("แหล่งข่าว")[-1]):
-            issues.append(f"news item lacks source URL + dated source line: {title}")
-        else:
-            url = re.search(r"https?://[^\s,)]+", it).group(0)
-            if url_dead(url):
-                issues.append(f"source URL does not resolve (404/unreachable), replace with a real one: {url}")
+        url = urls[-1]
+        if norm_url(url) in used_urls or norm_url(url) in seen_urls:
+            issues.append(f"item {n} URL was already sent, find a different story: {url}")
+        elif url_dead(url):
+            issues.append(f"item {n} source URL does not resolve (404/unreachable), replace with a real one: {url}")
+        seen_urls.add(norm_url(url))
+        kw = keywords(it)
+        if any(len(kw & u) >= 2 for u in used_kw):
+            issues.append(f"item {n} repeats an already-sent story (keywords {sorted(kw)}), pick a different story")
+        age = (d - when).days
+        if n == 1 and not 0 <= age <= RECENT_DAYS:
+            issues.append(f"item 1 must be published within the last {RECENT_DAYS} days (got {when})")
+        if n > 1 and not OLDER_DAYS[0] <= age <= OLDER_DAYS[1]:
+            lo, hi = d - datetime.timedelta(OLDER_DAYS[1]), d - datetime.timedelta(OLDER_DAYS[0])
+            issues.append(f"item {n} must be published between {lo} and {hi} (got {when})")
     if "จุดสำคัญที่ควรจำ" not in md:
         issues.append("missing keyword block")
-    if news == 0:
-        issues.append("no news items")
-    years = [int(m.group(1)) for m in re.finditer(r"`(20\d\d)`", md)]
-    if years != sorted(years, reverse=True):
-        issues.append(f"items not ordered by year desc: {years}")
     return issues
 
 
@@ -147,57 +199,58 @@ def make_digest():
     used = json.loads(read("state/used_items.json")) if (ROOT / "state/used_items.json").exists() else []
     used_urls = [u["url"] for u in used if u["url"].startswith("http")]
     recent_topics = [u["topic"] for u in used][-30:]
-    recent_text = " ".join(recent_topics)
-    fresh = [t for t in topic_bank() if t.split(" ")[0] not in recent_text] or topic_bank()
-    foundational = random.choice(fresh)
-    fields = random.sample(["พลังงาน", "ขนส่ง/EV", "AI/คอมพิวเตอร์", "สิ่งแวดล้อม/ชีววิทยา", "วัสดุศาสตร์", "การแพทย์/สาธารณสุข",
-                            "ฟิสิกส์/เคมี/รางวัลโนเบล", "ภัยพิบัติ/ธรณีวิทยา", "เทคโนโลยีป้องกันประเทศ/อากาศยาน", "อวกาศ", "นโยบายเทคโนโลยีไทย"], 3)
+    slots = pick_themes(used)
+    th = themes()
+    plan = "\n".join(
+        f"Item {i}: theme '{th[t][1]}' (search hint: {th[t][2]}) - "
+        + (f"story published in the last {RECENT_DAYS} days ({d - datetime.timedelta(RECENT_DAYS)} to {d})" if i == 1 else
+           f"story published between {d - datetime.timedelta(OLDER_DAYS[1])} and {d - datetime.timedelta(OLDER_DAYS[0])}")
+        for i, t in enumerate(slots, 1)
+    )
+    example = "\n".join(re.split(r"\n(?=## )", read("digests/2026-11-19.md"))[:2])
     system = (
-        "You are the Worker producing a Thai daily STEM digest for TPAT3 students. Never invent news; "
-        "every news item needs a real URL and publish date you saw via search. Write entirely in Thai "
+        "You are the Worker producing a Thai daily STEM news digest for TPAT3 students. Never invent news; "
+        "every item needs a real URL and publish date you saw via search. Write entirely in Thai "
         "(English only in parentheses or proper nouns). Output only the digest markdown inside <digest> tags."
     )
     user = f"""Today is {d.isoformat()} (Thailand). Title line: '# สรุปข่าว TPAT3 ประจำวัน · {th_date(d)}'.
-Prioritise 2026 news, then 2025, then older. 3-4 items, order by year desc, max 1 foundational item.
-News items must come from DIFFERENT fields; today's required fields: {fields} (one news item each, search for the latest 2026/2025 news in that field). At most 1 space item; at most 1 EV/energy-policy item.
-Each item: '## N. title `YEAR`', 2-4 bullets with **bold** numbers, a '- **หลักการ:**' line, a '- **ผลกระทบ/ประโยชน์:**' line,
-a '> **จุดสำคัญที่ควรจำ / Keyword:** ...' block, and 'แหล่งข่าว: NAME, URL (date)'. Foundational item uses tag `ความรู้พื้นฐาน` and source line 'แหล่งข้อมูล: ...'.
+Exactly 4 NEWS items (no foundational/background item), in this order, one per theme:
+{plan}
+Within each theme choose the story most likely to appear as a TPAT3 exam news question: concrete numbers, a clear science/engineering principle, a Thai angle if one exists.
+Each item: '## N. title `2026`', 2-4 bullets with **bold** numbers, a '- **หลักการ:**' line, a '- **ผลกระทบ/ประโยชน์:**' line,
+a '> **จุดสำคัญที่ควรจำ / Keyword:** a • b • c' block, and 'แหล่งข่าว: NAME, URL (D Mon YYYY)' with the real publish date in English month format.
 Do NOT reuse these URLs: {used_urls[-40:]}.
-Do NOT cover these recent subjects again (even from a different URL): {recent_topics}.
-The single foundational item MUST be about this topic: {foundational}.
+Do NOT cover these already-sent subjects again (even from a different URL): {recent_topics}.
 
 --- sources.md ---
 {read('config/sources.md')}
---- topics.md ---
-{read('config/topics.md')}
 --- style.md ---
 {read('config/style.md')}
---- format example ---
-{read('digests/2026-11-19.md')}"""
+--- format example (first 2 items only) ---
+{example}"""
     md = ask(WORKER, system, user, "digest", search=True)
     base = user.split("\n--- ")[0]  # revisions drop the reference files: Groq rejects requests over 8000 tokens (413)
     for _ in range(2):
-        issues = digest_issues(md)
+        issues = digest_issues(md, d, used)
         if not issues:
             break
         md = ask(WORKER, system, base + f"\n\nYour previous draft:\n{md}\n\nFix these problems:\n{issues}", "digest", search=True)
-    issues = digest_issues(md)
+    issues = digest_issues(md, d, used)
     if issues:
         sys.exit(f"digest validation failed: {issues}")
     if d.weekday() == 6:
         rv = review("digest", md)
         if not rv["approved"]:
             md = ask(WORKER, system, base + f"\n\nDraft:\n{md}\n\nReviewer issues to fix:\n{str(rv['issues'])[:1500]}", "digest", search=True)
-            issues = digest_issues(md)
+            issues = digest_issues(md, d, used)
             if issues:
                 sys.exit(f"revised digest validation failed: {issues}")
     out = ROOT / "digests" / f"{d.isoformat()}.md"
     out.write_text(md + "\n", encoding="utf-8")
     entries = []
-    for it in re.split(r"\n(?=## )", md)[1:]:
-        title = it.splitlines()[0].lstrip("# ").strip()
-        m = re.search(r"https?://[^\s,)]+", it)
-        entries.append({"url": m.group(0) if m else "foundational:" + title, "topic": title, "date": d.isoformat(), "digest": d.isoformat()})
+    for it, theme in zip(re.split(r"\n(?=## )", md)[1:], slots):
+        entries.append({"url": re.findall(r"https?://[^\s,)]+", it)[-1], "topic": it.splitlines()[0].lstrip("# ").strip(),
+                        "theme": theme, "keywords": sorted(keywords(it)), "date": source_date(it).isoformat(), "digest": d.isoformat()})
     (ROOT / "state/used_items.json").write_text(json.dumps(used + entries, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("wrote", out)
 
