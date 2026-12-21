@@ -64,6 +64,8 @@ def ask(effort, system, user, tag, search=False, max_tokens=16000):
                 raise
             problem = f"groq output_parse_failed: {str(e)[:200]}"
             continue
+        if r.usage:
+            print(f"[{tag}] tokens used: {r.usage.total_tokens}", flush=True)
         text = re.sub(r"【[^】]*】", "", r.choices[0].message.content or "")
         m = re.search(rf"<{tag}>(.*?)</{tag}>", text, re.S)
         if m:
@@ -116,9 +118,10 @@ def compact(md):
 
 
 # ---------- digest ----------
+KEEP = "\nCopy every item that has no problem unchanged; search only for replacements of the problem items."
 MONTHS = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
 RECENT_DAYS = 30  # item 1 must be published within this many days
-OLDER_DAYS = (45, 210)  # items 2-4: published this many days back (min, max)
+OLDER_DAYS = (31, 210)  # items 2-4: published this many days back (min, max)
 
 
 def norm_url(u):
@@ -198,7 +201,7 @@ def make_digest():
     d = today()
     used = json.loads(read("state/used_items.json")) if (ROOT / "state/used_items.json").exists() else []
     used_urls = [u["url"] for u in used if u["url"].startswith("http")]
-    recent_topics = [u["topic"] for u in used][-30:]
+    recent_topics = [u["topic"] for u in used][-20:]
     slots = pick_themes(used)
     th = themes()
     plan = "\n".join(
@@ -219,14 +222,14 @@ Exactly 4 NEWS items (no foundational/background item), in this order, one per t
 Within each theme choose the story most likely to appear as a TPAT3 exam news question: concrete numbers, a clear science/engineering principle, a Thai angle if one exists.
 Each item: '## N. title `2026`', 2-4 bullets with **bold** numbers, a '- **หลักการ:**' line, a '- **ผลกระทบ/ประโยชน์:**' line,
 a '> **จุดสำคัญที่ควรจำ / Keyword:** a • b • c' block, and 'แหล่งข่าว: NAME, URL (D Mon YYYY)' with the real publish date in English month format.
-Do NOT reuse these URLs: {used_urls[-40:]}.
+Do NOT reuse these URLs: {used_urls[-15:]}.
 Do NOT cover these already-sent subjects again (even from a different URL): {recent_topics}.
 
 --- sources.md ---
 {read('config/sources.md')}
 --- style.md ---
-{read('config/style.md')}
---- format example (first 2 items only) ---
+{read('config/style.md').split('## Sample materials')[0].strip()}
+--- format example (title and first item only) ---
 {example}"""
     md = ask(WORKER, system, user, "digest", search=True)
     base = user.split("\n--- ")[0]  # revisions drop the reference files: Groq rejects requests over 8000 tokens (413)
@@ -234,14 +237,14 @@ Do NOT cover these already-sent subjects again (even from a different URL): {rec
         issues = digest_issues(md, d, used)
         if not issues:
             break
-        md = ask(WORKER, system, base + f"\n\nYour previous draft:\n{md}\n\nFix these problems:\n{issues}", "digest", search=True)
+        md = ask(WORKER, system, base + f"\n\nYour previous draft:\n{md}\n\nFix these problems:\n{issues}{KEEP}", "digest", search=True)
     issues = digest_issues(md, d, used)
     if issues:
         sys.exit(f"digest validation failed: {issues}")
     if d.weekday() == 6:
         rv = review("digest", md)
         if not rv["approved"]:
-            md = ask(WORKER, system, base + f"\n\nDraft:\n{md}\n\nReviewer issues to fix:\n{str(rv['issues'])[:1500]}", "digest", search=True)
+            md = ask(WORKER, system, base + f"\n\nDraft:\n{md}\n\nReviewer issues to fix:\n{str(rv['issues'])[:1500]}{KEEP}", "digest", search=True)
             issues = digest_issues(md, d, used)
             if issues:
                 sys.exit(f"revised digest validation failed: {issues}")
