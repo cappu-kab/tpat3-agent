@@ -788,5 +788,55 @@
   ],
   "date": "2026-11-09",
   "digest": "2026-12-22"
+ },
+ {
+  "url": "https://www.bangkokbiznews.com/sustainability/1222691",
+  "topic": "1. หญ้าทะเลไทยมุ่งสู่ “บลูคาร์บอน” เพื่อเพิ่มศักยภาพดูดซับ CO₂ `2026`",
+  "theme": "seagrass",
+  "keywords": [
+   "blue carbon",
+   "carbon sequestration",
+   "seagrass coverage"
+  ],
+  "date": "2026-11-25",
+  "digest": "2026-12-23"
+ },
+ {
+  "url": "https://www.reuters.com/business/energy/gastech-2026-lng-ccs-thailand-2026-09-14/",
+  "topic": "2. Gastech 2026: LNG‑Thailand ลดเมทาน 30 % ด้วยเทคโนโลยี CCS `2026`",
+  "theme": "gastech",
+  "keywords": [
+   "ccs",
+   "gastech 2026",
+   "lng",
+   "methane reduction"
+  ],
+  "date": "2026-09-14",
+  "digest": "2026-12-23"
+ },
+ {
+  "url": "https://www.bangkokpost.com/business/general/3348981/thai-stock-market-launches-carbon-credit-initiative",
+  "topic": "3. ตลาดหุ้นไทยเปิดตัวโครงการเครดิตคาร์บอนใหม่ “SET Carbon” `2026`",
+  "theme": "net-zero",
+  "keywords": [
+   "carbon credit",
+   "gwp‑100",
+   "market launch",
+   "set carbon"
+  ],
+  "date": "2026-11-05",
+  "digest": "2026-12-23"
+ },
+ {
+  "url": "https://www.bangkokpost.com/business/general/3193225/small-nuclear-reactor-plans-begin",
+  "topic": "4. EGAT ทดลองใช้ Small Modular Reactor (SMR) ขนาด 300 MW ที่ระยอง เพื่อเพิ่มความมั่นคงด้านพลังงาน `2026`",
+  "theme": "smr",
+  "keywords": [
+   "300 mw nuclear",
+   "egat pilot",
+   "smr"
+  ],
+  "date": "2026-10-12",
+  "digest": "2026-12-23"
  }
 ]
