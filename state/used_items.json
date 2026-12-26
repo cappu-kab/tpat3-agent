@@ -838,5 +838,53 @@
   ],
   "date": "2026-10-12",
   "digest": "2026-12-23"
+ },
+ {
+  "url": "https://qubitwire.com/articles/john-martinis-qolab-quantum-chip-packaging",
+  "topic": "1. ควอนตัม / เซมิคอนดักเตอร์ / โนเบล – “แพคเกจชิพควอนตัมแบบโมดูลาร์” `2026`",
+  "theme": "quantum",
+  "keywords": [
+   "30 % wiring reduction",
+   "cryogenic load",
+   "tile‑packaging"
+  ],
+  "date": "2026-12-20",
+  "digest": "2026-12-26"
+ },
+ {
+  "url": "https://www.caranddriver.com/news/a74165059/tesla-roadster-thrusters-fan-system-explained/",
+  "topic": "2. อากาศพลศาสตร์ / ยานยนต์ต้นแบบ / Cold‑Gas Thruster – “เทคโนโลยีเจ็ทเย็นของ Tesla Roadster” `2026`",
+  "theme": "aero-tesla",
+  "keywords": [
+   "10 kn thrust",
+   "2 g downforce",
+   "cold‑gas thruster"
+  ],
+  "date": "2026-10-17",
+  "digest": "2026-12-26"
+ },
+ {
+  "url": "https://www.reuters.com/business/energy/lynas-expands-global-footprint-eyes-new-rare-earths-supply-deals-2026-09-12/",
+  "topic": "3. แร่หายาก / ห่วงโซ่อุปทาน – “Lynas ขยายเครือข่ายแร่หายากสู่เอเชีย” `2026`",
+  "theme": "rare-earth",
+  "keywords": [
+   "35 kt reo/yr",
+   "lynas expansion",
+   "ลดการพึ่งพาจีน"
+  ],
+  "date": "2026-09-12",
+  "digest": "2026-12-26"
+ },
+ {
+  "url": "https://www.reuters.com/technology/exclusive-overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge-2026-07-05/",
+  "topic": "4. AI กับความมั่นคงไซเบอร์ / Agent AI – “การโจมตีโดย AI‑Agent ระดับองค์กร” `2026`",
+  "theme": "ai-cyber",
+  "keywords": [
+   "12 k scripts",
+   "68 % success rate",
+   "ai‑agent hacking"
+  ],
+  "date": "2026-07-05",
+  "digest": "2026-12-26"
  }
 ]
