@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบ TPAT3 ข่าวสารและความรู้ 27 ธ.ค. 2026</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#1d2433;--muted:#5a6578;--line:#cfd6e3;--ok:#1e8e4e;--okbg:#e3f6ea;--bad:#c62828;--badbg:#fde8e8;--pri:#2457c5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Tahoma",system-ui,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:8px 0 4px}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;font-weight:600}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.q h2{font-size:1.05rem;margin:0 0 10px;line-height:1.55}
+.tag{display:inline-block;font-size:.78rem;color:var(--pri);background:#e6edfb;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:#fff;color:var(--text);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri);background:#f3f7ff}
+.opt b{flex:0 0 1.6em}
+.opt:disabled{cursor:default;color:var(--text);opacity:1}
+.opt.correct{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.exp{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f1f3f8;border-left:4px solid var(--pri);font-size:.96rem}
+.exp .res{font-weight:700;margin-bottom:4px}
+.exp .res.ok{color:var(--ok)}.exp .res.no{color:var(--bad)}
+#sum{display:none;background:var(--card);border:2px solid var(--pri);border-radius:12px;padding:18px;text-align:center;margin:18px 0}
+#sum .big{font-size:2rem;font-weight:700;color:var(--pri)}
+button.restart{font:inherit;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 22px;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>แบบทดสอบ TPAT3 ข่าวสารและความรู้</h1>
+  <div class="sub">ประจำวันที่ 27 ธ.ค. 2026 · 10 ข้อ · เลือกคำตอบแล้วล็อกทันที พร้อมเฉลย</div>
+  <div class="bar"><span id="count">ตอบแล้ว 0 / 10</span><div class="prog"><i id="pb"></i></div></div>
+  <div id="list"></div>
+  <div id="sum"></div>
+</div>
+<script>
+const QUESTIONS = [
+{
+"tag": "ข่าว: SET Carbon",
+"q": "มาตรฐานการวัดคาร์บอนในโครงการ SET Carbon ใช้ค่า GWP ใดเป็นฐานเปรียบเทียบ?",
+"o": [
+"ใช้ GWP‑100 เพื่อแปลงเป็นตัน CO₂e",
+"ใช้ค่า CO₂ เท่ากันทุกสาร",
+"ใช้ GWP‑20 เพื่อให้เมธานเด่นชัด",
+"ใช้วิธีการวัดโดยตรงของเมธาน",
+"ใช้ค่า CH₄ เป็นฐาน"
+],
+"a": 2,
+"e": "ใช้ GWP‑20 เน้นเมธาน ส่วนอื่นผิดเพราะไม่สอดคล้องกับหลักการของ SET Carbon"
+},
+{
+"tag": "ข่าว: SMR EGAT",
+"q": "SMR ขนาด 300 MW ของ EGAT ต้องใช้ที่ดินน้อยกว่าเท่าไหร่ต่อ 100 MW?",
+"o": [
+"ประมาณ 10 ฮกตรา",
+"น้อยกว่า 5 ฮกตรา",
+"ประมาณ 15 ฮกตรา",
+"ประมาณ 2 ฮกตรา",
+"ประมาณ 1 ฮกตรา"
+],
+"a": 1,
+"e": "แหล่งข่าวระบุ “น้อยกว่า 5 ฮกตรา” ต่อ 100 MW ส่วนตัวเลือกอื่นมากเกินจริง"
+},
+{
+"tag": "ข่าว: ควอนตัมชิป",
+"q": "การลดความซับซ้อนของการเชื่อมต่อ cryogenic ในชิปควอนตัมทำให้เกิดผลอย่างไร?",
+"o": [
+"ลดอัตราการทำงานของคิวบิทแต่ลดความร้อน",
+"เพิ่มความร้อนโดยไม่เปลี่ยนอัตรา",
+"ทำให้คิวบิทเสียสภาพ",
+"เพิ่มอัตราการทำงานของคิวบิทโดยไม่เพิ่มความร้อน",
+"ไม่มีผลต่ออัตราและความร้อน"
+],
+"a": 3,
+"e": "ความซับซ้อนลดลงทำให้คิวบิททำงานเร็วขึ้นโดยไม่เพิ่มความร้อน ส่วนข้ออื่นไม่สอดคล้องกับหลักการ"
+},
+{
+"tag": "ข่าว: Cold‑Gas Thruster",
+"q": "แรงผลักของ Cold‑Gas Thruster ที่ Tesla Roadster คำนวณตามกฎใด?",
+"o": [
+"กฎของออยเลอร์",
+"กฎของเทอร์โมไดนามิกส์",
+"กฎของนิวตัน (F = m·a)",
+"กฎของออร์บิทัล",
+"กฎของคูลอมบ์"
+],
+"a": 2,
+"e": "แรงผลักคำนวณจากมวลและความเร่งตามกฎของนิวตัน ส่วนกฎอื่นไม่เกี่ยวกับแรงผลัก"
+},
+{
+"tag": "ข่าว: Lynas",
+"q": "กระบวนการแยก REE ของ Lynas ใช้เทคนิคใดเพื่อหลีกเลี่ยงสารเคมีอันตราย?",
+"o": [
+"ใช้ความร้อนสูง",
+"ใช้ตัวทำละลายเลือกสรร",
+"ใช้ไฟฟ้าแรงดันสูง",
+"ใช้การสกัดด้วยแรงดัน",
+"ใช้การแยกด้วยแม่เหล็ก"
+],
+"a": 1,
+"e": "Lynas ใช้ตัวทำละลายเลือกสรรเพื่อความปลอดภัย ส่วนวิธีอื่นอาจก่อสารเคมีอันตราย"
+},
+{
+"tag": "ข่าว: AI‑Agent",
+"q": "AI‑Agent ที่โจมตีใช้การเรียนรู้อะไรเพื่อปรับกลยุทธ์?",
+"o": [
+"Reinforcement Learning",
+"Supervised Learning",
+"Unsupervised Learning",
+"Transfer Learning",
+"Deep Learning"
+],
+"a": 0,
+"e": "การโจมตีปรับตามผลตอบแทนใช้ Reinforcement Learning ส่วนอื่นไม่ใช่หลักการหลัก"
+},
+{
+"tag": "ความรู้พื้นฐาน: เครื่องบินขับไล่",
+"q": "หลักการทำงานของเรดาร์บนเครื่องบินขับไล่อธิบายด้วยอะไร?",
+"o": [
+"การส่งสัญญาณไมโครเวฟและรับสัญญาณสะท้อน",
+"การใช้เสียงอัลตราซาวด์",
+"การวัดแรงดันอากาศ",
+"การใช้แสงเลเซอร์",
+"การตรวจจับสนามแม่เหล็ก"
+],
+"a": 0,
+"e": "เรดาร์ใช้ไมโครเวฟสะท้อนเพื่อจับเป้าหมาย ข้ออื่นไม่ใช่เทคโนโลยีเรดาร์"
+},
+{
+"tag": "ความรู้พื้นฐาน: Targeted therapy",
+"q": "ยาต้านมะเร็งแบบตรงเป้ามีจุดมุ่งหมายหลักคืออะไร?",
+"o": [
+"ทำลายเซลล์ปกติเพื่อให้มะเร็งหมดศักยภาพ",
+"กระตุ้นระบบภูมิคุ้มกันโดยทั่วไป",
+"เพิ่มการเจริญเติบโตของเซลล์ปกติ",
+"ทำลายเซลล์มะเร็งโดยเฉพาะโดยไม่ทำลายเซลล์ปกติ",
+"ทำให้เซลล์มะเร็งหยุดการแบ่งตัวแบบสุ่ม"
+],
+"a": 3,
+"e": "ยาตรงเป้าออกแบบให้เลือกทำลายเซลล์มะเร็งโดยเฉพาะ ข้ออื่นไม่ตรงกับกลไก"
+},
+{
+"tag": "ความรู้พื้นฐาน: UAV",
+"q": "ระบบนำทางหลักของโดรน UAV ส่วนใหญ่ใช้เทคโนโลยีใด?",
+"o": [
+"ระบบอินฟราเรด",
+"ระบบเสียงอัลตราซาวด์",
+"ระบบแม่เหล็กโลก",
+"ระบบ RF‑Beacon",
+"GPS/GLONASS แบบหลายดาวเทียม"
+],
+"a": 4,
+"e": "การนำทางพึ่งพาระบบตำแหน่งดาวเทียม GPS/GLONASS ข้ออื่นใช้ในงานเฉพาะ"
+},
+{
+"tag": "ความรู้พื้นฐาน: PM2.5",
+"q": "ถ้าฝุ่น PM2.5 มีความเข้มข้น 35 µg/m³ จะอยู่ในระดับใดของ AQI?",
+"o": [
+"อยู่ในระดับ “อันตราย” (AQI >150)",
+"อยู่ในระดับ “ดีมาก” (AQI 0‑50)",
+"อยู่ในระดับ “อับอาย” (AQI 101‑150)",
+"อยู่ในระดับ “รุนแรง” (AQI >200)",
+"อยู่ในระดับ “ปานกลาง” (AQI 51‑100)"
+],
+"a": 4,
+"e": "35 µg/m³ ตรงกับ AQI ปานกลาง ส่วนข้ออื่นสูงเกินค่าจริง"
+}
+];
+
+const L="ABCDE";
+const list=document.getElementById("list"),sum=document.getElementById("sum");
+let answered,score;
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function build(){
+  answered=0;score=0;sum.style.display="none";
+  list.innerHTML="";
+  QUESTIONS.forEach((x,i)=>{
+    const d=document.createElement("div");d.className="q";
+    d.innerHTML='<span class="tag">'+esc(x.tag)+'</span><h2>'+(i+1)+'. '+esc(x.q)+'</h2>'+
+      x.o.map((t,j)=>'<button class="opt" data-j="'+j+'"><b>'+L[j]+'.</b><span>'+esc(t)+'</span></button>').join("")+
+      '<div class="exp" hidden></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(d,x,+b.dataset.j)));
+    list.appendChild(d);
+  });
+  upd();
+}
+
+function pick(d,x,j){
+  const bs=d.querySelectorAll(".opt");
+  bs.forEach(b=>b.disabled=true);
+  bs[x.a].classList.add("correct");
+  const ok=j===x.a;
+  if(!ok)bs[j].classList.add("wrong");
+  const ex=d.querySelector(".exp");
+  ex.hidden=false;
+  ex.innerHTML='<div class="res '+(ok?'ok':'no')+'">'+(ok?'ถูกต้อง':'ไม่ถูกต้อง')+' · คำตอบที่ถูกคือ '+L[x.a]+'</div>'+esc(x.e);
+  answered++;if(ok)score++;
+  upd();
+  if(answered===QUESTIONS.length)finish();
+}
+
+function upd(){
+  document.getElementById("count").textContent="ตอบแล้ว "+answered+" / "+QUESTIONS.length;
+  document.getElementById("pb").style.width=(answered/QUESTIONS.length*100)+"%";
+}
+
+function finish(){
+  const p=Math.round(score/QUESTIONS.length*100);
+  sum.innerHTML='<div>สรุปผล</div><div class="big">'+score+' / '+QUESTIONS.length+'</div><div>คิดเป็น '+p+'%</div>'+
+    '<button class="restart" id="rs">เริ่มใหม่</button>';
+  sum.style.display="block";
+  document.getElementById("rs").addEventListener("click",()=>{build();window.scrollTo({top:0,behavior:"smooth"})});
+  sum.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+build();
+</script>
+</body>
+</html>
