@@ -886,5 +886,55 @@
   ],
   "date": "2026-07-05",
   "digest": "2026-12-26"
+ },
+ {
+  "url": "https://www.gistda.or.th/th/news/gistda-%e0%b8%9c%e0%b8%99%e0%b8%b6%e0%b8%81%e0%b8%81%e0%b8%b3%e0%b8%a5%e0%b8%b1%e0%b8%87%e0%b8%ad%e0%b8%b2%e0%b9%80%e0%b8%8b%e0%b8%b5%e0%b8%a2%e0%b8%99-%e0%b8%a2%e0%b8%b8%e0%b9%82%e0%b8%a3/",
+  "topic": "1. GISTDA ผนึกกำลังอาเซียน–ยุโรปเพื่อใช้ข้อมูลดาวเทียมแก้ปัญหาสิ่งแวดล้อม `2026`",
+  "theme": "space",
+  "keywords": [
+   "asean‑eu partnership",
+   "eo data integration",
+   "gistda"
+  ],
+  "date": "2026-12-09",
+  "digest": "2026-12-28"
+ },
+ {
+  "url": "https://www.khaosodenglish.com/news/transpo/2026/11/08/thailand-to-receive-13-more-second-hand-kiha-100-trains-from-japan/",
+  "topic": "2. รฟท. รับรถไฟมือสอง KiHa 100 จากญี่ปุ่น 13 คัน `2026`",
+  "theme": "rail-import",
+  "keywords": [
+   "kiha 100",
+   "regenerative braking",
+   "ราง 1 000 มม."
+  ],
+  "date": "2026-11-08",
+  "digest": "2026-12-28"
+ },
+ {
+  "url": "https://www.bangkokbiznews.com/tech/innovation/1260405",
+  "topic": "3. สวทช. เปิดโผ 10 เทคโนโลยีที่น่าจับตามอง 2569‑2570 `2026`",
+  "theme": "nstda-tech",
+  "keywords": [
+   "ccus concrete",
+   "neuromorphic ai",
+   "quantum sensing",
+   "silicon photonics"
+  ],
+  "date": "2026-07-15",
+  "digest": "2026-12-28"
+ },
+ {
+  "url": "https://www.nationtv.tv/pr-news/business/pr-news/378978637",
+  "topic": "4. PEA เปิด “PEA VOLTA HUB” ชาร์จ EV เร็วสูงสุด 360 kW DC Fast Charger `2026`",
+  "theme": "ev-charging",
+  "keywords": [
+   "360 kw",
+   "dc fast charger",
+   "ems",
+   "on‑board charger"
+  ],
+  "date": "2026-06-11",
+  "digest": "2026-12-28"
  }
 ]
