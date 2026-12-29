@@ -936,5 +936,53 @@
   ],
   "date": "2026-06-11",
   "digest": "2026-12-28"
+ },
+ {
+  "url": "https://www.newsweek.com/nasa-map-shows-record-ocean-temperatures-as-el-nino-intensifies-12821933",
+  "topic": "1. “Super El Niño” ทำให้อุณหภูมิน้ำผิวน้ำทะเลอุ่นที่สุดในรอบ 150 ปี `2026`",
+  "theme": "climate-enso",
+  "keywords": [
+   "4 °c sea‑surface temp",
+   "el niño",
+   "niño 3.4 anomaly"
+  ],
+  "date": "2026-12-14",
+  "digest": "2026-12-29"
+ },
+ {
+  "url": "https://www.reuters.com/article/healthcare-CRISPR-cancer-safety-idUSKBN200308/",
+  "topic": "2. การทดลองใช้ CRISPR‑Cas9 ในการฉีดวัคซีนมะเร็งเม็ดเลือดขาว “in‑vivo” แสดงความปลอดภัย `2026`",
+  "theme": "health-tech",
+  "keywords": [
+   "90 % remission",
+   "crispr‑cas9",
+   "in‑vivo car‑t"
+  ],
+  "date": "2026-06-12",
+  "digest": "2026-12-29"
+ },
+ {
+  "url": "https://bole.news/news/17522?locale=en",
+  "topic": "3. การซ่อมแซมสายไฟ 750 V DC ของ MRT สายสีน้ำเงิน หลังเกิดไฟฟ้าลัดวงจร `2026`",
+  "theme": "rail-power",
+  "keywords": [
+   "750 v dc",
+   "ocs ซ่อมแซม",
+   "สปาร์คไฟฟ้า"
+  ],
+  "date": "2026-09-21",
+  "digest": "2026-12-29"
+ },
+ {
+  "url": "https://www.rivieramm.com/news-content-hub/punch-through-event-believed-to-have-caused-jack-up-disaster-offshore-gabon-90361",
+  "topic": "4. “Punch‑through” ทำให้เจ๊กริก “Prospector 5” จมลงทะเลออฟชอร์กาบอนได์ `2026`",
+  "theme": "offshore",
+  "keywords": [
+   "1.5 mt oil spill",
+   "65 m depth",
+   "punch‑through"
+  ],
+  "date": "2026-10-26",
+  "digest": "2026-12-29"
  }
 ]
