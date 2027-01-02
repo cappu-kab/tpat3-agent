@@ -984,5 +984,53 @@
   ],
   "date": "2026-10-26",
   "digest": "2026-12-29"
+ },
+ {
+  "url": "https://gpsinterference.com/region/thailand",
+  "topic": "1. การรบกวนสัญญาณ GPS ระดับสูงทั่วประเทศไทย `2026`",
+  "theme": "gnss",
+  "keywords": [
+   "gps jamming",
+   "การป้องกัน sbas",
+   "ความแม่นยำ ± 10 m"
+  ],
+  "date": "2026-12-31",
+  "digest": "2027-01-02"
+ },
+ {
+  "url": "https://www.thaipbs.or.th/news/content/508199",
+  "topic": "2. ไฟไหม้ที่โรงเบียร์ลาดพร้าว แสดงปรากฏการณ์ Backdraft `2026`",
+  "theme": "fire-safety",
+  "keywords": [
+   "500 °c",
+   "backdraft",
+   "ระบบควบคุมควัน"
+  ],
+  "date": "2026-07-13",
+  "digest": "2027-01-02"
+ },
+ {
+  "url": "https://www.sciencealert.com/as-ice-melts-antarctica-is-leaking-mercury-into-the-ocean",
+  "topic": "3. น้ำแข็งละลายในแอนตาร์กติกทำให้ปรอทปล่อยสู่มหาสมุทรเพิ่ม 550 % `2026`",
+  "theme": "glacier",
+  "keywords": [
+   "ice melt",
+   "mercury loop",
+   "ocean‑atmosphere exchange"
+  ],
+  "date": "2026-08-07",
+  "digest": "2027-01-02"
+ },
+ {
+  "url": "https://www.posttoday.com/smart-city/743886",
+  "topic": "4. เทคโนโลยีแบตเตอรี่โซเดียม‑ไอออนสำหรับ EV: ความหนาแน่น 175 Wh/kg `2026`",
+  "theme": "ev-battery",
+  "keywords": [
+   "175 wh/kg",
+   "low‑cost material",
+   "sodium‑ion battery"
+  ],
+  "date": "2026-06-15",
+  "digest": "2027-01-02"
  }
 ]
